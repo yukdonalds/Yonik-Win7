@@ -1,5 +1,5 @@
 /**
- * Embed build/icon.ico and Windows version/copyright strings into YOINK.exe.
+ * Embed build/icon.ico and Windows version/copyright strings into Yoink-win7.exe.
  * Needed because win.signAndEditExecutable is false (winCodeSign extract
  * fails on this machine without symlink privilege), so electron-builder
  * never runs rcedit itself.
@@ -69,10 +69,10 @@ exports.default = async function afterPack(context) {
     info.copyright ||
     'Copyright © 2026 Matthew Chernikeeff. All rights reserved.';
   const company = info.companyName || 'Matthew Chernikeeff';
-  const product = info.productName || 'YOINK';
+  const product = info.productName || 'YOINK Win7';
   const description =
     info.description ||
-    'YOINK — screen capture with scrolling stitch and annotations';
+    'YOINK Win7 — screen capture with scrolling stitch and annotations';
   // Windows file version wants a.b.c.d
   const ver = String(info.version || '0.0.0').split(/[^\d]+/).filter(Boolean);
   while (ver.length < 4) ver.push('0');

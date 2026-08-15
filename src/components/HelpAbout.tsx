@@ -86,6 +86,10 @@ export function HelpAbout({ onClose, showClose, license, onActivated }: Props) {
 
       <dl className="about-details">
         <div>
+          <dt>Version</dt>
+          <dd>YOINK Win7 1.0.0</dd>
+        </div>
+        <div>
           <dt>Made by</dt>
           <dd>Matthew Chernikeeff</dd>
         </div>
@@ -151,7 +155,6 @@ export function HelpAbout({ onClose, showClose, license, onActivated }: Props) {
           <dt>Fast capture</dt>
           <dd>
             Press <strong>Print Screen</strong> to open capture (app can stay in the tray).
-            YOINK turns off the Windows snipping Print Screen setting on launch.
             Backups: <strong>Ctrl+PrintScreen</strong>, <strong>Ctrl+Alt+G</strong>, or{' '}
             <strong>Ctrl+Shift+G</strong>.
           </dd>

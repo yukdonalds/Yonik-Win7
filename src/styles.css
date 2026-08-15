@@ -47,7 +47,7 @@ body {
   flex-direction: column;
   gap: 0;
   padding: 0;
-  background: color-mix(in srgb, var(--panel) 92%, white);
+  background: #f5f7f9;
   border-bottom: 1px solid var(--line);
   box-shadow: var(--shadow);
   z-index: 2;
@@ -58,16 +58,9 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: env(titlebar-area-height, 48px);
-  padding: 0 12px;
-  /* Keep clear of native min / restore / close */
-  padding-right: max(
-    12px,
-    calc(
-      100vw - env(titlebar-area-x, 100vw) - env(titlebar-area-width, 0px) + 8px
-    )
-  );
-  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  min-height: 48px;
+  padding: 0 0 0 12px;
+  border-bottom: 1px solid rgba(197, 206, 216, 0.7);
   -webkit-app-region: drag;
   app-region: drag;
 }
@@ -213,9 +206,40 @@ body {
 .toolbar .zoom-label,
 .toolbar .zoom-label-btn,
 .toolbar a,
-.toolbar .app-menubar {
+.toolbar .app-menubar,
+.toolbar .window-controls,
+.toolbar .window-control-btn {
   -webkit-app-region: no-drag;
   app-region: no-drag;
+}
+
+.window-controls {
+  display: flex;
+  align-items: stretch;
+  margin-left: auto;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.window-control-btn {
+  width: 46px;
+  height: 48px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #17202a;
+  font-size: 16px;
+  line-height: 48px;
+  cursor: default;
+}
+
+.window-control-btn:hover {
+  background: rgba(23, 32, 42, 0.08);
+}
+
+.window-control-btn.close:hover {
+  background: #e81123;
+  color: #fff;
 }
 
 .brand {
@@ -248,7 +272,7 @@ body {
 
 .app-menu-item:hover,
 .app-menu-item:focus-visible {
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  background: rgba(26, 127, 255, 0.14);
   outline: none;
 }
 
@@ -297,8 +321,8 @@ body {
   margin: 0 0 6px;
   padding: 6px 12px;
   border-radius: 6px;
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
-  background: color-mix(in srgb, #e7f3f8 85%, white);
+  border: 1px solid #78aaea;
+  background: #ebf5f9;
   color: #064a68;
   font-size: 12px;
   line-height: 1.35;
@@ -618,7 +642,7 @@ body {
   display: block;
   border-radius: 50%;
   flex-shrink: 0;
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, #000 12%, transparent);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
 }
 
 .size-sample-dot.highlight {
@@ -769,8 +793,8 @@ body {
   gap: 8px;
   padding: 10px 11px;
   border-radius: 10px;
-  border: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
-  background: color-mix(in srgb, #e4e7ec 86%, transparent);
+  border: 1px solid rgba(197, 206, 216, 0.85);
+  background: rgba(228, 231, 236, 0.86);
   backdrop-filter: blur(10px);
   box-shadow:
     0 8px 24px rgba(23, 32, 42, 0.14),
@@ -1085,7 +1109,7 @@ body {
   aspect-ratio: 1;
   border-radius: 6px;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
+  border: 1px solid rgba(197, 206, 216, 0.8);
   background:
     linear-gradient(45deg, #e8eaed 25%, transparent 25%),
     linear-gradient(-45deg, #e8eaed 25%, transparent 25%),
@@ -1251,7 +1275,7 @@ body {
 }
 
 .image-size-input:focus {
-  outline: 2px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  outline: 2px solid rgba(26, 127, 255, 0.45);
   border-color: var(--accent);
 }
 
@@ -1309,7 +1333,7 @@ body {
   border: 0;
   border-radius: 999px;
   padding: 12px 20px 12px 16px;
-  background: color-mix(in srgb, var(--accent) 92%, #000);
+  background: #1875eb;
   color: #fff;
   font: 650 15px/1 "IBM Plex Sans", "Segoe UI", sans-serif;
   box-shadow: 0 10px 28px rgba(11, 79, 214, 0.35);
@@ -1335,7 +1359,7 @@ body {
   gap: 10px;
   padding: 8px 12px;
   border-top: 1px solid var(--line);
-  background: color-mix(in srgb, var(--panel) 94%, white);
+  background: #f5f7f8;
   box-shadow: 0 -6px 18px rgba(23, 32, 42, 0.06);
   z-index: 2;
   flex-shrink: 0;
@@ -1391,13 +1415,13 @@ body {
 
 .recent-thumb.active {
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 45%, transparent);
+  box-shadow: 0 0 0 1px rgba(26, 127, 255, 0.45);
 }
 
 .recent-thumb.highlighted {
   border-color: var(--accent);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 70%, transparent);
-  outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  box-shadow: 0 0 0 2px rgba(26, 127, 255, 0.7);
+  outline: 2px solid rgba(26, 127, 255, 0.55);
   outline-offset: 1px;
 }
 
@@ -1546,7 +1570,7 @@ body {
   margin: auto;
   text-align: left;
   padding: 36px 40px;
-  background: color-mix(in srgb, var(--panel) 88%, white);
+  background: #f5f7f9;
   border: 1px solid var(--line);
   box-shadow: var(--shadow);
 }
@@ -1618,7 +1642,7 @@ body {
 .about-copyright {
   margin-top: 1.25rem;
   padding-top: 0.9rem;
-  border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+  border-top: 1px solid rgba(23, 32, 42, 0.12);
   font-size: 0.78rem;
   line-height: 1.45;
   color: var(--muted);
@@ -1644,7 +1668,7 @@ body {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: color-mix(in srgb, #0f1216 72%, transparent);
+  background: rgba(15, 18, 22, 0.72);
   backdrop-filter: blur(4px);
 }
 
@@ -1659,7 +1683,7 @@ body {
   background: var(--panel, #f6f7f9);
   color: var(--ink, #1b1f24);
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
-  border: 1px solid color-mix(in srgb, var(--ink, #1b1f24) 12%, transparent);
+  border: 1px solid rgba(23, 32, 42, 0.12);
 }
 
 .eula-header h1 {
@@ -1683,7 +1707,7 @@ body {
   padding: 12px 14px;
   border-radius: 6px;
   background: #fff;
-  border: 1px solid color-mix(in srgb, var(--ink, #1b1f24) 14%, transparent);
+  border: 1px solid rgba(23, 32, 42, 0.14);
   font-family: Consolas, 'Segoe UI', ui-monospace, monospace;
   font-size: 12px;
   line-height: 1.45;

@@ -37,20 +37,20 @@ function licenseFilePath() {
 /**
  * Durable trial identity — survives uninstall and deleting Electron userData.
  * - HKCU registry (not removed by NSIS uninstall)
- * - %LOCALAPPDATA%\YOINK\… (outside Roaming userData)
+ * - %LOCALAPPDATA%\YOINK-Win7\… (outside Roaming userData)
  */
 function durableFilePath() {
   const local =
     process.env.LOCALAPPDATA ||
     path.join(process.env.USERPROFILE || '', 'AppData', 'Local');
   const name = isPackagedApp() ? 'license-state.json' : 'license-state-dev.json';
-  return path.join(local, 'YOINK', name);
+  return path.join(local, 'YOINK-Win7', name);
 }
 
 function registryKeyPath() {
   return isPackagedApp()
-    ? 'HKCU\\Software\\YOINK\\License'
-    : 'HKCU\\Software\\YOINK\\LicenseDev';
+    ? 'HKCU\\Software\\YOINK-Win7\\License'
+    : 'HKCU\\Software\\YOINK-Win7\\LicenseDev';
 }
 
 function randomCode(groups = 4, groupLen = 4) {

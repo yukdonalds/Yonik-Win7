@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type {
   ArrowEnds,
   EditorSettings,
@@ -617,7 +617,56 @@ function SelectShapeIcon({ shape }: { shape: SelectShape }) {
   );
 }
 
+function WindowControls() {
+  const [maximized, setMaximized] = useState(false);
 
+  useEffect(() => {
+    let cancelled = false;
+    void window.ancaGrab?.windowIsMaximized?.().then((value) => {
+      if (!cancelled && typeof value === 'boolean') setMaximized(value);
+    });
+    const off = window.ancaGrab?.onWindowMaximizeChange?.((value) => {
+      setMaximized(value);
+    });
+    return () => {
+      cancelled = true;
+      off?.();
+    };
+  }, []);
+
+  if (typeof window === 'undefined' || !window.ancaGrab?.windowMinimize) {
+    return null;
+  }
+
+  return (
+    <div className="window-controls">
+      <button
+        type="button"
+        className="window-control-btn"
+        title="Minimize"
+        onClick={() => void window.ancaGrab.windowMinimize?.()}
+      >
+        –
+      </button>
+      <button
+        type="button"
+        className="window-control-btn"
+        title={maximized ? 'Restore' : 'Maximize'}
+        onClick={() => void window.ancaGrab.windowMaximizeToggle?.()}
+      >
+        {maximized ? '❐' : '□'}
+      </button>
+      <button
+        type="button"
+        className="window-control-btn close"
+        title="Close"
+        onClick={() => void window.ancaGrab.windowClose?.()}
+      >
+        ×
+      </button>
+    </div>
+  );
+}
 
 export function Toolbar({
   settings,
@@ -720,11 +769,11 @@ export function Toolbar({
   return (
     <header className="toolbar">
       <div className="toolbar-titlebar">
-        <div className="brand" title="YOINK">
+        <div className="brand" title="YOINK Win7">
           <img
             className="brand-logo"
             src={yoinkLogo}
-            alt="YOINK"
+            alt="YOINK Win7"
             draggable={false}
           />
         </div>
@@ -742,6 +791,7 @@ export function Toolbar({
             ))}
           </nav>
         )}
+        <WindowControls />
       </div>
 
       <div className="toolbar-tools" ref={toolsHostRef}>

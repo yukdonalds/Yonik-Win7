@@ -97,6 +97,11 @@ export type AppPreferences = {
 export type AncaGrabApi = {
   /** Open File / Edit / View / About under the custom title-bar menubar */
   popupAppMenu?: (menuId: 'File' | 'Edit' | 'View' | 'About') => Promise<{ ok: boolean }>;
+  windowMinimize?: () => Promise<{ ok: boolean }>;
+  windowMaximizeToggle?: () => Promise<{ ok: boolean; maximized?: boolean }>;
+  windowClose?: () => Promise<{ ok: boolean }>;
+  windowIsMaximized?: () => Promise<boolean>;
+  onWindowMaximizeChange?: (cb: (maximized: boolean) => void) => () => void;
   getLicenseStatus: () => Promise<LicenseStatus>;
   activateLicense: (
     licenseKey: string,

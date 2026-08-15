@@ -79,17 +79,26 @@ const isDev =
   process.argv.includes('--yoink-dev') ||
   process.env.YOINK_DEV === '1' ||
   runningFromSource;
+/** Windows 7 is NT 6.1 — last OS Electron 22 officially supports. */
+const isWindows7 =
+  process.platform === 'win32' && /^6\.1/.test(os.release());
+if (isWindows7) {
+  app.disableHardwareAcceleration();
+  app.commandLine.appendSwitch('disable-gpu-sandbox');
+}
 /** Must be set before ready — otherwise Windows jump lists stay labeled "Electron". */
-const APP_USER_MODEL_ID = isDev ? 'com.yoink.capture.dev' : 'com.yoink.capture';
+const APP_USER_MODEL_ID = isDev
+  ? 'com.yoink.win7.capture.dev'
+  : 'com.yoink.win7.capture';
 if (process.platform === 'win32') {
   app.setAppUserModelId(APP_USER_MODEL_ID);
 }
-// Keep dev separate from the installed app so YOINK Test is not blocked by YOINK.exe
+// Keep dev separate from the installed app so YOINK Test is not blocked by Yoink-win7.exe
 if (isDev) {
-  app.setPath('userData', path.join(app.getPath('appData'), 'yoink-dev'));
-  app.setName('YOINK Dev');
+  app.setPath('userData', path.join(app.getPath('appData'), 'yoink-win7-dev'));
+  app.setName('YOINK Win7 Dev');
 } else {
-  app.setName('YOINK');
+  app.setName('YOINK Win7');
 }
 const appIconPath = app.isPackaged
   ? path.join(process.resourcesPath, 'icon.ico')
@@ -933,7 +942,11 @@ function createTray() {
   if (tray) return;
   if (!fs.existsSync(appIconPath)) return;
   tray = new Tray(appIconPath);
-  tray.setToolTip(isDev ? 'YOINK Dev — Print Screen to capture' : 'YOINK — Print Screen to capture');
+  tray.setToolTip(
+    isDev
+      ? 'YOINK Win7 Dev — Print Screen to capture'
+      : 'YOINK Win7 — Print Screen to capture',
+  );
   tray.setContextMenu(
     Menu.buildFromTemplate([
       {
@@ -941,7 +954,7 @@ function createTray() {
         click: () => void beginQuickCapture('region'),
       },
       {
-        label: isDev ? 'Open YOINK Dev' : 'Open YOINK',
+        label: isDev ? 'Open YOINK Win7 Dev' : 'Open YOINK Win7',
         click: () => showMainWindow(),
       },
       { type: 'separator' },
@@ -959,24 +972,22 @@ function createTray() {
 
 function createMainWindow() {
   const startHidden = wantsCaptureOnLaunch;
+  const work =
+    process.platform === 'win32'
+      ? screen.getPrimaryDisplay().workAreaSize
+      : { width: 1280, height: 860 };
 
-  // Caption buttons — between default (~32) and previous 64
-  const titleBarHeight = 48;
+  // Windows 7 often has 1366×768 / 1280×1024 — don't demand a 1280×860 client.
   mainWindow = new BrowserWindow({
-    width: 1280,
-    height: 860,
-    /* Keep restored/minimized sizes large enough for toolbar + color rail + stickers */
-    minWidth: 1280,
-    minHeight: 860,
-    title: isDev ? 'YOINK Dev' : 'YOINK',
+    width: Math.min(1280, Math.max(900, work.width)),
+    height: Math.min(860, Math.max(640, work.height)),
+    minWidth: 900,
+    minHeight: 640,
+    title: isDev ? 'YOINK Win7 Dev' : 'YOINK Win7',
     backgroundColor: '#e8eaed',
     autoHideMenuBar: false,
+    // Win7 has no Window Controls Overlay — renderer draws min/max/close.
     titleBarStyle: 'hidden',
-    titleBarOverlay: {
-      color: '#f4f6f8',
-      symbolColor: '#17202a',
-      height: titleBarHeight,
-    },
     icon: fs.existsSync(appIconPath) ? appIconPath : undefined,
     show: !startHidden,
     webPreferences: {
@@ -1004,6 +1015,16 @@ function createMainWindow() {
       mainWindow.hide();
     }
   });
+  const sendMaximized = () => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send(
+        'window-maximize-change',
+        mainWindow.isMaximized(),
+      );
+    }
+  };
+  mainWindow.on('maximize', sendMaximized);
+  mainWindow.on('unmaximize', sendMaximized);
 
   if (isDev) {
     mainWindow.loadURL('http://127.0.0.1:5173');
@@ -1801,6 +1822,24 @@ function registerIpc() {
     popupAppMenu(event, menuId);
     return { ok: true };
   });
+  ipcMain.handle('window-minimize', (event) => {
+    BrowserWindow.fromWebContents(event.sender)?.minimize();
+    return { ok: true };
+  });
+  ipcMain.handle('window-maximize-toggle', (event) => {
+    const win = BrowserWindow.fromWebContents(event.sender);
+    if (!win) return { ok: false, maximized: false };
+    if (win.isMaximized()) win.unmaximize();
+    else win.maximize();
+    return { ok: true, maximized: win.isMaximized() };
+  });
+  ipcMain.handle('window-close', (event) => {
+    BrowserWindow.fromWebContents(event.sender)?.close();
+    return { ok: true };
+  });
+  ipcMain.handle('window-is-maximized', (event) =>
+    Boolean(BrowserWindow.fromWebContents(event.sender)?.isMaximized()),
+  );
 
   ipcMain.handle('get-license-status', async () => getLicenseStatus());
 
@@ -2596,7 +2635,7 @@ function installAppMenu() {
           click: () => openOptionsInRenderer(),
         },
         { type: 'separator' },
-        { role: 'quit', label: 'Quit YOINK' },
+        { role: 'quit', label: 'Quit YOINK Win7' },
       ],
     },
     { role: 'editMenu' },

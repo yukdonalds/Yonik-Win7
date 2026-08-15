@@ -2,7 +2,7 @@
   "name": "yoink",
   "version": "1.0.0",
   "private": true,
-  "description": "YOINK — screen capture with scrolling stitch and annotations",
+  "description": "YOINK Win7 — screen capture with scrolling stitch and annotations",
   "author": {
     "name": "Matthew Chernikeeff"
   },
@@ -38,7 +38,7 @@
     "@types/uuid": "^10.0.0",
     "@vitejs/plugin-react": "^4.3.4",
     "concurrently": "^9.1.2",
-    "electron": "^34.2.0",
+    "electron": "22.3.27",
     "electron-builder": "^25.1.8",
     "png-to-ico": "^3.0.2",
     "typescript": "~5.7.2",
@@ -46,8 +46,9 @@
     "wait-on": "^8.0.2"
   },
   "build": {
-    "appId": "com.yoink.capture",
-    "productName": "YOINK",
+    "appId": "com.yoink.win7.capture",
+    "productName": "YOINK Win7",
+    "executableName": "Yoink-win7",
     "copyright": "Copyright © 2026 Matthew Chernikeeff. All rights reserved.",
     "asar": true,
     "npmRebuild": false,
@@ -96,7 +97,8 @@
         }
       ],
       "icon": "build/icon.ico",
-      "artifactName": "${productName}-Setup-${version}.${ext}",
+      "executableName": "Yoink-win7",
+      "artifactName": "Yoink-win7-${version}.${ext}",
       "signAndEditExecutable": false,
       "legalTrademarks": "YOINK is a trademark of Matthew Chernikeeff"
     },
@@ -105,19 +107,20 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": false,
       "license": "legal/eula.txt",
+      "include": "build/installer.nsh",
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "YOINK",
+      "shortcutName": "YOINK Win7",
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico",
       "installerHeaderIcon": "build/icon.ico",
-      "uninstallDisplayName": "YOINK",
+      "uninstallDisplayName": "YOINK Win7",
       "runAfterFinish": true,
       "deleteAppDataOnUninstall": false
     }
   },
   "allowScripts": {
-    "electron@34.5.8": true,
+    "electron@22.3.27": true,
     "esbuild@0.25.12": true,
     "uiohook-napi@1.5.5": true
   }

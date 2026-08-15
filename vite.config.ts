@@ -10,5 +10,7 @@ export default defineConfig({
   },
   build: {
     outDir: 'dist',
+    target: 'chrome108',
+    cssTarget: 'chrome108',
   },
 });

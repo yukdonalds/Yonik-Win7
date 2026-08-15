@@ -2,6 +2,15 @@ const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('ancaGrab', {
   popupAppMenu: (menuId) => ipcRenderer.invoke('popup-app-menu', menuId),
+  windowMinimize: () => ipcRenderer.invoke('window-minimize'),
+  windowMaximizeToggle: () => ipcRenderer.invoke('window-maximize-toggle'),
+  windowClose: () => ipcRenderer.invoke('window-close'),
+  windowIsMaximized: () => ipcRenderer.invoke('window-is-maximized'),
+  onWindowMaximizeChange: (cb) => {
+    const handler = (_e, maximized) => cb(!!maximized);
+    ipcRenderer.on('window-maximize-change', handler);
+    return () => ipcRenderer.removeListener('window-maximize-change', handler);
+  },
   getLicenseStatus: () => ipcRenderer.invoke('get-license-status'),
   activateLicense: (licenseKey) => ipcRenderer.invoke('activate-license', licenseKey),
   getEulaStatus: () => ipcRenderer.invoke('get-eula-status'),
