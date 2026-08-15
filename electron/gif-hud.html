@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>YOINK GIF</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font: 600 13px/1.2 "Segoe UI", system-ui, sans-serif;
+        background: #1c1c1c;
+        color: #f5f5f5;
+        user-select: none;
+        -webkit-app-region: drag;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        height: 100%;
+        padding: 0 12px;
+        box-sizing: border-box;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #e53935;
+        flex: 0 0 auto;
+        animation: pulse 1s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.35;
+        }
+      }
+      .meta {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .meta small {
+        display: block;
+        font-weight: 500;
+        opacity: 0.7;
+        font-size: 11px;
+        margin-top: 2px;
+      }
+      button {
+        -webkit-app-region: no-drag;
+        border: 0;
+        border-radius: 6px;
+        background: #e53935;
+        color: #fff;
+        font: inherit;
+        padding: 8px 12px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #c62828;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="row">
+      <div class="dot" aria-hidden="true"></div>
+      <div class="meta">
+        <div id="time">0.0s / 30s</div>
+        <small id="frames">Recording GIF — Esc to stop</small>
+      </div>
+      <button type="button" id="stop">Stop</button>
+    </div>
+    <script>
+      const timeEl = document.getElementById('time');
+      const framesEl = document.getElementById('frames');
+      document.getElementById('stop').addEventListener('click', () => {
+        window.gifHud.stop();
+      });
+      window.gifHud.onTick((payload) => {
+        const elapsed = Number(payload?.elapsedSec || 0).toFixed(1);
+        const max = Number(payload?.maxSeconds || 30);
+        const n = Number(payload?.frameCount || 0);
+        timeEl.textContent = elapsed + 's / ' + max + 's';
+        framesEl.textContent =
+          payload?.phase === 'encoding'
+            ? 'Encoding GIF…'
+            : n + ' frames — Esc to stop';
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+YOINK END USER LICENCE AGREEMENT
+Copyright © 2026 Matthew Chernikeeff. All rights reserved.
+
+IMPORTANT — PLEASE READ CAREFULLY
+
+This End User Licence Agreement (“Agreement”) is a legal agreement between you (“you” or “Licensee”) and Matthew Chernikeeff (“Licensor”) for the YOINK software application, including any updates, documentation, and associated materials (collectively, the “Software”).
+
+By installing, copying, accessing, or using the Software, you agree to be bound by this Agreement. If you do not agree, do not install or use the Software.
+
+1. OWNERSHIP
+1.1 The Software is licensed, not sold. No ownership of the Software, source code, trademarks, or other intellectual property is transferred to you.
+1.2 All right, title, and interest in and to the Software remain with the Licensor (or its licensors), including all copyright and other intellectual property rights.
+1.3 Copyright notice: Copyright © 2026 Matthew Chernikeeff. All rights reserved.
+
+2. GRANT OF LICENCE
+2.1 Subject to this Agreement and payment of any applicable fees, the Licensor grants you a limited, non-exclusive, non-transferable, revocable licence to install and use the Software for your internal personal or business purposes.
+2.2 Unless a separate written agreement provides otherwise, a licence key authorises use on one (1) primary device (or install identity) bound to the install code issued by the Software. You may reinstall on the same device. Moving a licence to another device requires Licensor approval or a new key where applicable.
+2.3 The number of permitted users and devices is as stated at purchase or in your activation terms. Sharing a licence beyond those limits is prohibited.
+
+3. TRIAL
+3.1 The Software may include a time-limited free trial (currently thirty (30) days from first launch on a device, unless changed by the Licensor).
+3.2 The trial is bound to the device / install identity and is not reset by uninstalling, reinstalling, or deleting application data.
+3.3 Trial features may be limited. When the trial ends, continued use requires a valid licence key.
+
+4. LICENCE KEYS
+4.1 Licence keys are personal to you and the install code for which they were issued.
+4.2 You must not share, publish, sell, rent, lease, lend, transfer, or otherwise distribute licence keys, install codes, or activation credentials except as expressly permitted by the Licensor.
+4.3 Circumventing, forging, or tampering with licensing, trial, or activation mechanisms is prohibited.
+
+5. RESTRICTIONS
+Except to the extent that applicable law prohibits these restrictions, you must not:
+(a) copy the Software except for reasonable backup copies;
+(b) modify, adapt, translate, or create derivative works of the Software;
+(c) reverse engineer, decompile, disassemble, or attempt to derive source code, except where mandatory law expressly permits and only to that limited extent;
+(d) remove or alter copyright, trademark, or proprietary notices;
+(e) redistribute, sublicense, resell, rent, lease, or otherwise make the Software available to third parties;
+(f) use the Software to develop a competing product by unlawful means; or
+(g) use the Software in breach of any law.
+
+6. UPDATES
+The Licensor may provide updates or new versions. Updates may be subject to this Agreement or additional terms. The Licensor is not obliged to provide updates, support, or specific features indefinitely.
+
+7. TERMINATION
+7.1 This Agreement remains in effect until terminated.
+7.2 Your licence terminates automatically if you materially breach this Agreement (including licence-key misuse or unauthorised redistribution).
+7.3 On termination you must stop using the Software and destroy or permanently delete all copies in your possession or control.
+7.4 Sections concerning ownership, restrictions, disclaimers, liability, and governing law survive termination.
+
+8. DISCLAIMER OF WARRANTIES
+To the maximum extent permitted by applicable law, the Software is provided “as is” and “as available”, without warranties of any kind, whether express, implied, or statutory, including merchantability, fitness for a particular purpose, and non-infringement. The Licensor does not warrant that the Software will be uninterrupted, error-free, or meet your requirements.
+
+Nothing in this Agreement excludes, restricts, or modifies any consumer guarantee, right, or remedy under the Australian Consumer Law (Competition and Consumer Act 2010 (Cth)) or other laws that cannot be excluded.
+
+9. LIMITATION OF LIABILITY
+To the maximum extent permitted by applicable law, the Licensor is not liable for any indirect, incidental, special, consequential, or punitive loss, or for loss of profits, revenue, data, goodwill, or business interruption, arising out of or relating to the Software or this Agreement, whether in contract, tort (including negligence), or otherwise.
+
+Where liability cannot be excluded, the Licensor’s aggregate liability is limited to the amount you paid for the licence in the twelve (12) months before the claim, or (if you only used a free trial) AUD $50, or the minimum remedy required by law (repair, replacement, or resupply), whichever applies.
+
+10. PRIVACY AND DATA
+The Software may store licence state, preferences, and captures locally on your device. You are responsible for captures you create and for complying with privacy and workplace laws when recording screens that may include personal or confidential information.
+
+11. GOVERNING LAW
+This Agreement is governed by the laws of New South Wales, Australia. The parties submit to the non-exclusive jurisdiction of the courts of New South Wales and the Commonwealth of Australia.
+
+12. GENERAL
+12.1 If any provision is held unenforceable, the remainder continues in force.
+12.2 This Agreement is the entire agreement between you and the Licensor regarding the Software, unless a signed written agreement expressly overrides it.
+12.3 Failure to enforce a provision is not a waiver.
+12.4 You may not assign this Agreement without the Licensor’s prior written consent. The Licensor may assign it.
+
+By selecting “I Agree”, “I Accept”, installing, or using the Software, you acknowledge that you have read, understood, and agree to this Agreement.
+
+Copyright © 2026 Matthew Chernikeeff. All rights reserved.

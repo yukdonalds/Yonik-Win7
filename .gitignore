@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-electron
+release
+*.log
+.DS_Store
+Thumbs.db
+build/yoink-test-desktop-*.ico
+# Generated beside Electron DLLs by scripts/stamp-dev-electron.cjs
+node_modules/electron/dist/YOINK-dev.exe
+
+# License PEMs are tracked so the signing key is not lost.
+# Never ship yoink-license-private.pem inside the Electron app / installer.

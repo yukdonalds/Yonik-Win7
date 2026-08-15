@@ -1,0 +1,124 @@
+{
+  "name": "yoink",
+  "version": "1.0.0",
+  "private": true,
+  "description": "YOINK — screen capture with scrolling stitch and annotations",
+  "author": {
+    "name": "Matthew Chernikeeff"
+  },
+  "license": "UNLICENSED",
+  "main": "electron/main.cjs",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "electron .",
+    "launcher": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/create-desktop-shortcut.ps1",
+    "launcher:test": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/create-dev-shortcut.ps1",
+    "license:keygen": "node ./scripts/license-keygen.cjs",
+    "license:launcher": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/create-keygen-shortcut.ps1",
+    "thumb:build": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/build-yk-thumbnail.ps1",
+    "thumb:register": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/register-yk-thumbnail.ps1",
+    "dist": "npm run thumb:build && npm run build && electron-builder --win nsis",
+    "dist:dir": "npm run thumb:build && npm run build && electron-builder --win dir"
+  },
+  "dependencies": {
+    "gifenc": "^1.0.3",
+    "konva": "^9.3.20",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-konva": "^19.0.3",
+    "uiohook-napi": "^1.5.5",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@types/uuid": "^10.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "^34.2.0",
+    "electron-builder": "^25.1.8",
+    "png-to-ico": "^3.0.2",
+    "typescript": "~5.7.2",
+    "vite": "^6.2.0",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.yoink.capture",
+    "productName": "YOINK",
+    "copyright": "Copyright © 2026 Matthew Chernikeeff. All rights reserved.",
+    "asar": true,
+    "npmRebuild": false,
+    "asarUnpack": [
+      "**/node_modules/uiohook-napi/**"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "legal/eula.txt",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/icon.ico",
+        "to": "icon.ico"
+      },
+      {
+        "from": "legal/eula.txt",
+        "to": "eula.txt"
+      },
+      {
+        "from": "native/bin/YkThumbnailProvider.dll",
+        "to": "YkThumbnailProvider.dll"
+      }
+    ],
+    "fileAssociations": [
+      {
+        "ext": "yk",
+        "name": "YOINK Document",
+        "description": "YOINK editable capture",
+        "role": "Editor"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "${productName}-Setup-${version}.${ext}",
+      "signAndEditExecutable": false,
+      "legalTrademarks": "YOINK is a trademark of Matthew Chernikeeff"
+    },
+    "afterPack": "./scripts/afterPack-set-icon.cjs",
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": false,
+      "license": "legal/eula.txt",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "YOINK",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "uninstallDisplayName": "YOINK",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false
+    }
+  },
+  "allowScripts": {
+    "electron@34.5.8": true,
+    "esbuild@0.25.12": true,
+    "uiohook-napi@1.5.5": true
+  }
+}
